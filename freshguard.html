@@ -1051,8 +1051,9 @@ window.genRecipes=async function(){
   const u=document.getElementById('rUsing');u.textContent=`🥘 Generating recipes using: ${names}`;u.classList.add('on');
   document.getElementById('recipeGrid').innerHTML=`<div class="r-loading"><span class="rl-ico">🍳</span>AI is crafting personalised recipes...</div>`;
   try{
-    const r=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',headers:{'Content-Type':'application/json'},
+    const r=await fetch('https://freshguard-proxy.muhammadsaniahmad007.workers.dev',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
       body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,messages:[{role:'user',content:`I have these ingredients that need to be used soon: ${names}. Suggest 3 practical, delicious recipes. Respond ONLY with valid JSON, no markdown, no backticks: {"recipes":[{"name":"Recipe Name","emoji":"🍳","time":"30 mins","ingredients_have":["item1"],"ingredients_need":["item2"],"steps":"1. Step one. 2. Step two. 3. Step three."}]}`}]})
     });
     const data=await r.json();
